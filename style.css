@@ -1,0 +1,661 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #060606;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+}
+
+/* ===========================
+   BACKGROUND GLOW
+=========================== */
+
+.glow {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(140px);
+
+    z-index: -1;
+
+}
+
+.glow1 {
+
+    width: 350px;
+
+    height: 350px;
+
+    background: #7c3aed;
+
+    top: -120px;
+
+    left: -120px;
+
+}
+
+.glow2 {
+
+    width: 350px;
+
+    height: 350px;
+
+    background: #00c6ff;
+
+    bottom: -120px;
+
+    right: -120px;
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: clamp(12px, 2vw, 20px);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+/* ===========================
+   CALCULATOR
+=========================== */
+
+.calculator {
+
+    width: min(420px, 100%);
+
+    background: rgba(255, 255, 255, .05);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, .1);
+
+    border-radius: 28px;
+
+    padding: 25px;
+
+    box-shadow:
+
+        0 0 40px rgba(124, 58, 237, .25),
+
+        0 0 80px rgba(0, 198, 255, .08);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+.top h2 {
+
+    color: white;
+
+    font-size: 24px;
+
+    font-weight: 600;
+
+}
+
+#themeBtn {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    background: #141414;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    transition: .35s;
+
+}
+
+#themeBtn:hover {
+
+    transform: rotate(180deg);
+
+    background: #7c3aed;
+
+}
+
+/* ===========================
+   HISTORY
+=========================== */
+
+.history {
+
+    background: #101010;
+
+    border-radius: 18px;
+
+    padding: 15px;
+
+    margin-bottom: 18px;
+
+}
+
+.history h4 {
+
+    color: #8d8d8d;
+
+    margin-bottom: 10px;
+
+}
+
+#historyList {
+
+    list-style: none;
+
+    max-height: 120px;
+
+    overflow-y: auto;
+
+}
+
+
+#historyList li {
+    background: #191919;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+    border: none;
+    transition: .3s;
+}
+
+#historyList li:hover {
+    transform: translateX(4px);
+    background: #252525;
+}
+
+/* Scrollbar */
+
+#historyList::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+#historyList::-webkit-scrollbar-thumb {
+
+    background: #7c3aed;
+
+    border-radius: 10px;
+
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#clearHistory {
+    border: none;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff4b4b, #ff6b6b);
+    color: white;
+    font-size: 13px;
+    transition: .3s;
+}
+
+#clearHistory:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(255, 75, 75, .5);
+}
+
+/* ===========================
+   DISPLAY
+=========================== */
+
+.display {
+
+    margin-bottom: 20px;
+
+}
+
+#display {
+
+    width: 100%;
+
+    height: 85px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 20px;
+
+    background: #111;
+
+    color: #fff;
+
+    font-size: clamp(1.45rem, 3.8vw, 2.1rem);
+
+    text-align: right;
+
+    padding: 20px;
+
+    box-shadow:
+
+        inset 0 0 15px rgba(255, 255, 255, .05);
+
+}
+
+/* ===========================
+   BUTTON GRID
+=========================== */
+
+.buttons {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+.credit {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: .3px;
+    color: rgba(255, 255, 255, .72);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons button {
+
+    height: clamp(52px, 14vw, 70px);
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
+
+    border-radius: 18px;
+
+    font-size: clamp(1rem, 4vw, 1.35rem);
+
+    font-weight: 600;
+
+    color: #fff;
+
+    background: #161616;
+
+    transition: .35s ease;
+
+    box-shadow:
+
+        inset 0 0 5px rgba(255, 255, 255, .05),
+
+        0 8px 18px rgba(0, 0, 0, .35);
+
+}
+
+/* Hover */
+
+.buttons button:hover {
+
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+
+        0 0 15px #7c3aed,
+
+        0 0 30px rgba(124, 58, 237, .5);
+
+}
+
+/* Click */
+
+.buttons button:active {
+
+    transform: scale(.95);
+
+}
+
+/* ===========================
+   NUMBER BUTTONS
+=========================== */
+
+.buttons button:not(.operator):not(.equal):not(.special) {
+
+    background: #1b1b1b;
+
+}
+
+.buttons button:not(.operator):not(.equal):not(.special):hover {
+
+    background: #242424;
+
+}
+
+/* ===========================
+   OPERATOR BUTTONS
+=========================== */
+
+.operator {
+
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+
+    color: #fff;
+
+}
+
+.operator:hover {
+
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+
+}
+
+/* ===========================
+   SPECIAL BUTTONS
+=========================== */
+
+.special {
+
+    background: #ff4d4d;
+
+    color: #fff;
+
+}
+
+.special:hover {
+
+    background: #ff2d2d;
+
+}
+
+/* ===========================
+   EQUAL BUTTON
+=========================== */
+
+.equal {
+
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+}
+
+.equal:hover {
+
+    box-shadow:
+
+        0 0 20px #00c6ff,
+
+        0 0 40px #0072ff;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.calculator {
+
+    animation: fadeIn .7s ease;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:600px) {
+
+    .calculator {
+
+        width: 100%;
+
+        padding: 18px;
+
+    }
+
+    .top h2 {
+
+        font-size: 20px;
+
+    }
+
+    #display {
+
+        height: 75px;
+
+        font-size: 1.6rem;
+
+    }
+
+    .buttons {
+
+        gap: 10px;
+
+    }
+
+    .buttons button {
+
+        height: 60px;
+
+        font-size: 1.1rem;
+
+    }
+
+    .history {
+
+        max-height: 130px;
+
+    }
+
+}
+
+@media(max-width:420px) {
+
+    .container {
+
+        padding: 10px;
+
+    }
+
+    .calculator {
+
+        padding: 14px;
+
+        border-radius: 20px;
+
+    }
+
+    #display {
+
+        height: 68px;
+
+        font-size: 1.3rem;
+
+        padding: 14px;
+
+    }
+
+    .buttons button {
+
+        height: 50px;
+
+        font-size: 1rem;
+
+    }
+
+    .top h2 {
+
+        font-size: 18px;
+
+    }
+
+    .credit {
+        font-size: 12px;
+    }
+
+}
+
+@media(max-width:360px) {
+
+    .buttons {
+
+        gap: 8px;
+
+    }
+
+    #clearHistory {
+
+        padding: 6px 10px;
+
+        font-size: 12px;
+
+    }
+
+    .glow {
+
+        filter: blur(90px);
+
+    }
+
+}
+
+/* ===========================
+   GLOW EFFECTS
+=========================== */
+
+.calculator:hover {
+
+    box-shadow:
+
+        0 0 25px rgba(124, 58, 237, .5),
+
+        0 0 60px rgba(0, 198, 255, .2);
+
+}
+
+/* ===========================
+   ICON BUTTONS
+=========================== */
+
+button i {
+
+    pointer-events: none;
+
+}
+
+/* ===========================
+   INPUT PLACEHOLDER
+=========================== */
+
+#display::placeholder {
+
+    color: #777;
+
+}
+
+#historyList li strong {
+    flex-shrink: 0;
+}
